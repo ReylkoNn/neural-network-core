@@ -1,0 +1,1860 @@
+{
+  "schema_version": "0.1",
+  "core_version": "0.1.0",
+  "extractor": "rules-v1",
+  "parameters": {
+    "window_days": 7,
+    "duplicate_window_hours": 48,
+    "reference_received_at": "2026-11-20T13:00:00Z"
+  },
+  "warnings": [
+    "Experimental incident proposals; all require review.",
+    "Queue uses proposals with a recent receipt relative to latest input timestamp, not current wall clock. Counts are not danger or accident probability.",
+    "Dates are receipt times, not extracted event dates. No predictive claims.",
+    "Exact text repeats are not necessarily duplicates; distinct author refs are not verified people."
+  ],
+  "complaints": [
+    {
+      "id": "C01",
+      "received_at": "2026-11-01T08:00:00Z",
+      "text": "Калининград, Лесная 12. Течёт крыша, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Течёт крыша, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "Течёт крыша, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0001"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C02",
+      "received_at": "2026-11-01T09:00:00Z",
+      "text": "Калининград, Лесная 12. Мокрый потолок после дождя, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Мокрый потолок после дождя, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "Мокрый потолок после дождя, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0001"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C03",
+      "received_at": "2026-11-01T10:00:00Z",
+      "text": "Калининград, Лесная 12. Течёт крыша, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Течёт крыша, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "Течёт крыша, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": "C01",
+      "incident_ids": [
+        "INC-0001"
+      ],
+      "review_reasons": [
+        "exact_text_repeat_not_proof_of_same_author"
+      ],
+      "entrance": "1"
+    },
+    {
+      "id": "C04",
+      "received_at": "2026-11-01T11:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт не работает, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Лифт не работает, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "Лифт не работает, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0002"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C05",
+      "received_at": "2026-11-01T12:00:00Z",
+      "text": "Калининград, Лесная 12А. Течёт крыша.",
+      "address": {
+        "building_id": "K12A",
+        "status": "directory_match",
+        "candidates": [
+          "K12A"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Течёт крыша"
+            },
+            {
+              "field": "state",
+              "quote": "Течёт крыша"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0003"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C06",
+      "received_at": "2026-11-01T13:00:00Z",
+      "text": "Калининград, Лесная 12 корпус 1. Течёт крыша.",
+      "address": {
+        "building_id": "K12C1",
+        "status": "directory_match",
+        "candidates": [
+          "K12C1"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Течёт крыша"
+            },
+            {
+              "field": "state",
+              "quote": "Течёт крыша"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0004"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C07",
+      "received_at": "2026-11-02T08:00:00Z",
+      "text": "Калининград, Лесная 12. Протечку крыши устранили, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "reported_resolved",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Протечку крыши устранили, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "Протечку крыши устранили, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0001"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C08",
+      "received_at": "2026-11-03T08:00:00Z",
+      "text": "Калининград, Лесная 12. После ремонта крыши снова течёт, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "recurrence",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "После ремонта крыши снова течёт, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "После ремонта крыши снова течёт, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0005"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C09",
+      "received_at": "2026-11-03T09:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт сломался, подъезд 3.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Лифт сломался, подъезд 3"
+            },
+            {
+              "field": "state",
+              "quote": "Лифт сломался, подъезд 3"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0006"
+      ],
+      "review_reasons": [],
+      "entrance": "3"
+    },
+    {
+      "id": "C10",
+      "received_at": "2026-11-03T10:00:00Z",
+      "text": "Нет отопления, батареи холодные.",
+      "address": {
+        "building_id": null,
+        "status": "missing",
+        "candidates": [],
+        "reason": "No exact directory alias; ask for address"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Нет отопления, батареи холодные"
+            },
+            {
+              "field": "state",
+              "quote": "Нет отопления, батареи холодные"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "building_requires_confirmation"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C11",
+      "received_at": "2026-11-03T11:00:00Z",
+      "text": "Лесная 12. Нет отопления.",
+      "address": {
+        "building_id": null,
+        "status": "ambiguous",
+        "candidates": [
+          "K12",
+          "S12"
+        ],
+        "reason": "Multiple directory matches"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Нет отопления"
+            },
+            {
+              "field": "state",
+              "quote": "Нет отопления"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "building_requires_confirmation"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C12",
+      "received_at": "2026-11-03T12:00:00Z",
+      "text": "Советск, Лесная 12. Нет отопления.",
+      "address": {
+        "building_id": "S12",
+        "status": "directory_match",
+        "candidates": [
+          "S12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Нет отопления"
+            },
+            {
+              "field": "state",
+              "quote": "Нет отопления"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0007"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C13",
+      "received_at": "2026-11-03T13:00:00Z",
+      "text": "Калининград, Лесная 12 и Лесная 12А. Не вывозят мусор.",
+      "address": {
+        "building_id": null,
+        "status": "ambiguous",
+        "candidates": [
+          "K12",
+          "K12A"
+        ],
+        "reason": "Multiple directory matches"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "waste",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Не вывозят мусор"
+            },
+            {
+              "field": "state",
+              "quote": "Не вывозят мусор"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "building_requires_confirmation"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C14",
+      "received_at": "2026-11-03T14:00:00Z",
+      "text": "Калининград, Лесная 120. Не работает лифт.",
+      "address": {
+        "building_id": null,
+        "status": "missing",
+        "candidates": [],
+        "reason": "No exact directory alias; ask for address"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Не работает лифт"
+            },
+            {
+              "field": "state",
+              "quote": "Не работает лифт"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "building_requires_confirmation"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C15",
+      "received_at": "2026-11-03T15:00:00Z",
+      "text": "Калининград, Лесная 12/1. Не работает лифт.",
+      "address": {
+        "building_id": null,
+        "status": "missing",
+        "candidates": [],
+        "reason": "No exact directory alias; ask for address"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Не работает лифт"
+            },
+            {
+              "field": "state",
+              "quote": "Не работает лифт"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "building_requires_confirmation"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C16",
+      "received_at": "2026-11-03T16:00:00Z",
+      "text": "Калининград, Лесная 12. Нет отопления; лифт сломан, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Нет отопления"
+            },
+            {
+              "field": "state",
+              "quote": "Нет отопления"
+            }
+          ]
+        },
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "лифт сломан, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "лифт сломан, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0008",
+        "INC-0002"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C17",
+      "received_at": "2026-11-04T08:00:00Z",
+      "text": "Калининград, Лесная 12. Отопление восстановили, но лифт не работает, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "reported_resolved",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Отопление восстановили"
+            },
+            {
+              "field": "state",
+              "quote": "Отопление восстановили"
+            }
+          ]
+        },
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "лифт не работает, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "лифт не работает, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0008",
+        "INC-0002"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C18",
+      "received_at": "2026-11-04T09:00:00Z",
+      "text": "Калининград, Лесная 12. Проблем с отоплением нет.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "reported_resolved",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Проблем с отоплением нет"
+            },
+            {
+              "field": "state",
+              "quote": "Проблем с отоплением нет"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0009"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C19",
+      "received_at": "2026-11-04T10:00:00Z",
+      "text": "Калининград, Лесная 12. Прошлой зимой не было отопления.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "unclear",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Прошлой зимой не было отопления"
+            },
+            {
+              "field": "state",
+              "quote": "Калининград, Лесная 12. Прошлой зимой не было отопления."
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "unclear_event_state"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C20",
+      "received_at": "2026-11-04T11:00:00Z",
+      "text": "Ужасное обслуживание! Сделайте что-нибудь!",
+      "address": {
+        "building_id": null,
+        "status": "missing",
+        "candidates": [],
+        "reason": "No exact directory alias; ask for address"
+      },
+      "extraction_status": "ok",
+      "facts": [],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "building_requires_confirmation"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C21",
+      "received_at": "2026-11-04T12:00:00Z",
+      "text": "Лифт сломан, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "explicit",
+        "candidates": [],
+        "reason": "Trusted input building_id; not inferred by model"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Лифт сломан, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "Лифт сломан, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0002"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C22",
+      "received_at": "2026-11-04T13:00:00Z",
+      "text": "Калининград, Лесная 12А. Нет горячей воды.",
+      "address": {
+        "building_id": null,
+        "status": "conflict",
+        "candidates": [
+          "K12A"
+        ],
+        "reason": "Explicit building_id conflicts with text; manual review required"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "water",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Нет горячей воды"
+            },
+            {
+              "field": "state",
+              "quote": "Нет горячей воды"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "building_requires_confirmation"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C23",
+      "received_at": "2026-11-04T14:00:00Z",
+      "text": "Калининград, Лесная 12. Ржавая вода из крана.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "water",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Ржавая вода из крана"
+            },
+            {
+              "field": "state",
+              "quote": "Ржавая вода из крана"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0010"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C24",
+      "received_at": "2026-11-04T15:00:00Z",
+      "text": "Калининград, Лесная 12. Нет света.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "electricity",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Нет света"
+            },
+            {
+              "field": "state",
+              "quote": "Нет света"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0011"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C25",
+      "received_at": "2026-11-04T16:00:00Z",
+      "text": "Калининград, Лесная 12. Не вывозят мусор, контейнеры переполнены.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "waste",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Не вывозят мусор, контейнеры переполнены"
+            },
+            {
+              "field": "state",
+              "quote": "Не вывозят мусор, контейнеры переполнены"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0012"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C26",
+      "received_at": "2026-11-05T08:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт не починили, подъезд 1.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Лифт не починили, подъезд 1"
+            },
+            {
+              "field": "state",
+              "quote": "Лифт не починили, подъезд 1"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0002"
+      ],
+      "review_reasons": [],
+      "entrance": "1"
+    },
+    {
+      "id": "C27",
+      "received_at": "2026-11-05T09:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт починили, подъезд 3.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "reported_resolved",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Лифт починили, подъезд 3"
+            },
+            {
+              "field": "state",
+              "quote": "Лифт починили, подъезд 3"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0006"
+      ],
+      "review_reasons": [],
+      "entrance": "3"
+    },
+    {
+      "id": "C28",
+      "received_at": "2026-11-05T10:00:00Z",
+      "text": "Калининград, Лесная 12. Опять лифт сломан после ремонта, подъезд 3.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "recurrence",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Опять лифт сломан после ремонта, подъезд 3"
+            },
+            {
+              "field": "state",
+              "quote": "Опять лифт сломан после ремонта, подъезд 3"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0013"
+      ],
+      "review_reasons": [],
+      "entrance": "3"
+    },
+    {
+      "id": "C29",
+      "received_at": "2026-11-05T11:00:00Z",
+      "text": "Калининград, Лесная 12. Батареи холодные.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "heating",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Батареи холодные"
+            },
+            {
+              "field": "state",
+              "quote": "Батареи холодные"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0014"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C30",
+      "received_at": "2026-11-05T12:00:00Z",
+      "text": "Калининград, Лесная 12. Воды нет второй день.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "water",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Воды нет второй день"
+            },
+            {
+              "field": "state",
+              "quote": "Воды нет второй день"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0010"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C31",
+      "received_at": "2026-11-20T08:00:00Z",
+      "text": "Калининград, Лесная 12А. Течёт крыша.",
+      "address": {
+        "building_id": "K12A",
+        "status": "directory_match",
+        "candidates": [
+          "K12A"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Течёт крыша"
+            },
+            {
+              "field": "state",
+              "quote": "Течёт крыша"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0015"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C32",
+      "received_at": "2026-11-20T09:00:00Z",
+      "text": "Калининград, Лесная 12А. Мокрая стена после дождя.",
+      "address": {
+        "building_id": "K12A",
+        "status": "directory_match",
+        "candidates": [
+          "K12A"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Мокрая стена после дождя"
+            },
+            {
+              "field": "state",
+              "quote": "Мокрая стена после дождя"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0015"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C33",
+      "received_at": "2026-11-20T10:00:00Z",
+      "text": "Калининград, Лесная 12А. Мусор не вывезли.",
+      "address": {
+        "building_id": "K12A",
+        "status": "directory_match",
+        "candidates": [
+          "K12A"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "waste",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Мусор не вывезли"
+            },
+            {
+              "field": "state",
+              "quote": "Мусор не вывезли"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0016"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C34",
+      "received_at": "2026-11-20T11:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт сломан.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Лифт сломан"
+            },
+            {
+              "field": "state",
+              "quote": "Лифт сломан"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [
+        "INC-0017"
+      ],
+      "review_reasons": [],
+      "entrance": null
+    },
+    {
+      "id": "C35",
+      "received_at": "2026-11-20T12:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт сломан.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "elevator",
+          "state": "ongoing",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Лифт сломан"
+            },
+            {
+              "field": "state",
+              "quote": "Лифт сломан"
+            }
+          ]
+        }
+      ],
+      "duplicate_of": "C34",
+      "incident_ids": [
+        "INC-0017"
+      ],
+      "review_reasons": [
+        "exact_text_repeat_not_proof_of_same_author"
+      ],
+      "entrance": null
+    },
+    {
+      "id": "C36",
+      "received_at": "2026-11-20T13:00:00Z",
+      "text": "Калининград, Лесная 12. Крышу починили; протечка снова появилась.",
+      "address": {
+        "building_id": "K12",
+        "status": "directory_match",
+        "candidates": [
+          "K12"
+        ],
+        "reason": "Unique alias in supplied directory; directory completeness not guaranteed"
+      },
+      "extraction_status": "ok",
+      "facts": [
+        {
+          "category": "roof_leak",
+          "state": "unclear",
+          "evidence": [
+            {
+              "field": "category",
+              "quote": "Крышу починили"
+            },
+            {
+              "field": "state",
+              "quote": "Калининград, Лесная 12. Крышу починили; протечка снова появилась."
+            }
+          ]
+        }
+      ],
+      "duplicate_of": null,
+      "incident_ids": [],
+      "review_reasons": [
+        "unclear_event_state"
+      ],
+      "entrance": null
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-0001",
+      "building_id": "K12",
+      "category": "roof_leak",
+      "entrance": "1",
+      "status": "resolution_reported",
+      "complaint_ids": [
+        "C01",
+        "C02"
+      ],
+      "resolution_report_ids": [
+        "C07"
+      ],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-01T08:00:00Z",
+      "last_received_at": "2026-11-02T08:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C01",
+          "reason": "new_proposal"
+        },
+        {
+          "complaint_id": "C02",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        },
+        {
+          "complaint_id": "C07",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 2,
+      "nonduplicate_report_count": 2
+    },
+    {
+      "id": "INC-0002",
+      "building_id": "K12",
+      "category": "elevator",
+      "entrance": "1",
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C04",
+        "C16",
+        "C17",
+        "C21",
+        "C26"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-01T11:00:00Z",
+      "last_received_at": "2026-11-05T08:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C04",
+          "reason": "new_proposal"
+        },
+        {
+          "complaint_id": "C16",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        },
+        {
+          "complaint_id": "C17",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        },
+        {
+          "complaint_id": "C21",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        },
+        {
+          "complaint_id": "C26",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 4,
+      "nonduplicate_report_count": 5
+    },
+    {
+      "id": "INC-0003",
+      "building_id": "K12A",
+      "category": "roof_leak",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C05"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-01T12:00:00Z",
+      "last_received_at": "2026-11-01T12:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C05",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0004",
+      "building_id": "K12C1",
+      "category": "roof_leak",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C06"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-01T13:00:00Z",
+      "last_received_at": "2026-11-01T13:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C06",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 0,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0005",
+      "building_id": "K12",
+      "category": "roof_leak",
+      "entrance": "1",
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C08"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [
+        "INC-0001"
+      ],
+      "first_received_at": "2026-11-03T08:00:00Z",
+      "last_received_at": "2026-11-03T08:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C08",
+          "reason": "author_reports_recurrence_not_independently_verified"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0006",
+      "building_id": "K12",
+      "category": "elevator",
+      "entrance": "3",
+      "status": "resolution_reported",
+      "complaint_ids": [
+        "C09"
+      ],
+      "resolution_report_ids": [
+        "C27"
+      ],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-03T09:00:00Z",
+      "last_received_at": "2026-11-05T09:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C09",
+          "reason": "new_proposal"
+        },
+        {
+          "complaint_id": "C27",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0007",
+      "building_id": "S12",
+      "category": "heating",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C12"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-03T12:00:00Z",
+      "last_received_at": "2026-11-03T12:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C12",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0008",
+      "building_id": "K12",
+      "category": "heating",
+      "entrance": "1",
+      "status": "resolution_reported",
+      "complaint_ids": [
+        "C16"
+      ],
+      "resolution_report_ids": [
+        "C17"
+      ],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-03T16:00:00Z",
+      "last_received_at": "2026-11-04T08:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C16",
+          "reason": "new_proposal"
+        },
+        {
+          "complaint_id": "C17",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0009",
+      "building_id": "K12",
+      "category": "heating",
+      "entrance": null,
+      "status": "resolution_reported",
+      "complaint_ids": [],
+      "resolution_report_ids": [
+        "C18"
+      ],
+      "related_incident_ids": [
+        "INC-0008"
+      ],
+      "first_received_at": "2026-11-04T09:00:00Z",
+      "last_received_at": "2026-11-04T09:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C18",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 0,
+      "nonduplicate_report_count": 0
+    },
+    {
+      "id": "INC-0010",
+      "building_id": "K12",
+      "category": "water",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C23",
+        "C30"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-04T14:00:00Z",
+      "last_received_at": "2026-11-05T12:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C23",
+          "reason": "new_proposal"
+        },
+        {
+          "complaint_id": "C30",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 2
+    },
+    {
+      "id": "INC-0011",
+      "building_id": "K12",
+      "category": "electricity",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C24"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-04T15:00:00Z",
+      "last_received_at": "2026-11-04T15:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C24",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0012",
+      "building_id": "K12",
+      "category": "waste",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C25"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-04T16:00:00Z",
+      "last_received_at": "2026-11-04T16:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C25",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0013",
+      "building_id": "K12",
+      "category": "elevator",
+      "entrance": "3",
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C28"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [
+        "INC-0006"
+      ],
+      "first_received_at": "2026-11-05T10:00:00Z",
+      "last_received_at": "2026-11-05T10:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C28",
+          "reason": "author_reports_recurrence_not_independently_verified"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0014",
+      "building_id": "K12",
+      "category": "heating",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C29"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [
+        "INC-0008",
+        "INC-0009"
+      ],
+      "first_received_at": "2026-11-05T11:00:00Z",
+      "last_received_at": "2026-11-05T11:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C29",
+          "reason": "new_report_after_reported_resolution_check_for_recurrence"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": false,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0015",
+      "building_id": "K12A",
+      "category": "roof_leak",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C31",
+        "C32"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-20T08:00:00Z",
+      "last_received_at": "2026-11-20T09:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C31",
+          "reason": "new_proposal"
+        },
+        {
+          "complaint_id": "C32",
+          "reason": "same_building_category_time_window_and_compatible_entrance"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": true,
+      "distinct_known_author_refs": 2,
+      "nonduplicate_report_count": 2
+    },
+    {
+      "id": "INC-0016",
+      "building_id": "K12A",
+      "category": "waste",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C33"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-20T10:00:00Z",
+      "last_received_at": "2026-11-20T10:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C33",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": true,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    },
+    {
+      "id": "INC-0017",
+      "building_id": "K12",
+      "category": "elevator",
+      "entrance": null,
+      "status": "proposed_active",
+      "complaint_ids": [
+        "C34"
+      ],
+      "resolution_report_ids": [],
+      "related_incident_ids": [],
+      "first_received_at": "2026-11-20T11:00:00Z",
+      "last_received_at": "2026-11-20T11:00:00Z",
+      "link_reasons": [
+        {
+          "complaint_id": "C34",
+          "reason": "new_proposal"
+        }
+      ],
+      "requires_review": true,
+      "within_reference_window": true,
+      "distinct_known_author_refs": 1,
+      "nonduplicate_report_count": 1
+    }
+  ],
+  "buildings": [
+    {
+      "building_id": "K12A",
+      "address": "Калининград, Лесная 12А",
+      "active_proposal_count": 2,
+      "active_nonduplicate_report_count": 3,
+      "signals": [
+        {
+          "incident_id": "INC-0015",
+          "category": "roof_leak",
+          "report_count": 2,
+          "evidence_complaint_ids": [
+            "C31",
+            "C32"
+          ]
+        },
+        {
+          "incident_id": "INC-0016",
+          "category": "waste",
+          "report_count": 1,
+          "evidence_complaint_ids": [
+            "C33"
+          ]
+        }
+      ]
+    },
+    {
+      "building_id": "K12",
+      "address": "Калининград, Лесная 12",
+      "active_proposal_count": 1,
+      "active_nonduplicate_report_count": 1,
+      "signals": [
+        {
+          "incident_id": "INC-0017",
+          "category": "elevator",
+          "report_count": 1,
+          "evidence_complaint_ids": [
+            "C34"
+          ]
+        }
+      ]
+    },
+    {
+      "building_id": "K12C1",
+      "address": "Калининград, Лесная 12 корпус 1",
+      "active_proposal_count": 0,
+      "active_nonduplicate_report_count": 0,
+      "signals": []
+    },
+    {
+      "building_id": "S12",
+      "address": "Советск, Лесная 12",
+      "active_proposal_count": 0,
+      "active_nonduplicate_report_count": 0,
+      "signals": []
+    }
+  ],
+  "stats": {
+    "input_count": 36,
+    "extraction_errors": 0,
+    "exact_text_repeats": 2,
+    "unresolved_buildings": 7
+  }
+}

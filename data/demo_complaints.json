@@ -1,0 +1,457 @@
+{
+  "synthetic": true,
+  "description": "Manually designed development scenarios, NOT a held-out real-world benchmark. All names/addresses are illustrative.",
+  "buildings": [
+    {
+      "id": "K12",
+      "address": "Калининград, Лесная 12",
+      "aliases": [
+        "Лесная 12"
+      ]
+    },
+    {
+      "id": "K12A",
+      "address": "Калининград, Лесная 12А",
+      "aliases": [
+        "Лесная 12А"
+      ]
+    },
+    {
+      "id": "K12C1",
+      "address": "Калининград, Лесная 12 корпус 1",
+      "aliases": [
+        "Лесная 12 корпус 1"
+      ]
+    },
+    {
+      "id": "S12",
+      "address": "Советск, Лесная 12",
+      "aliases": [
+        "Лесная 12"
+      ]
+    }
+  ],
+  "complaints": [
+    {
+      "id": "C01",
+      "received_at": "2026-11-01T08:00:00Z",
+      "text": "Калининград, Лесная 12. Течёт крыша, подъезд 1.",
+      "author_ref": "u1"
+    },
+    {
+      "id": "C02",
+      "received_at": "2026-11-01T09:00:00Z",
+      "text": "Калининград, Лесная 12. Мокрый потолок после дождя, подъезд 1.",
+      "author_ref": "u2"
+    },
+    {
+      "id": "C03",
+      "received_at": "2026-11-01T10:00:00Z",
+      "text": "Калининград, Лесная 12. Течёт крыша, подъезд 1.",
+      "author_ref": "u3"
+    },
+    {
+      "id": "C04",
+      "received_at": "2026-11-01T11:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт не работает, подъезд 1.",
+      "author_ref": "u1"
+    },
+    {
+      "id": "C05",
+      "received_at": "2026-11-01T12:00:00Z",
+      "text": "Калининград, Лесная 12А. Течёт крыша.",
+      "author_ref": "u4"
+    },
+    {
+      "id": "C06",
+      "received_at": "2026-11-01T13:00:00Z",
+      "text": "Калининград, Лесная 12 корпус 1. Течёт крыша."
+    },
+    {
+      "id": "C07",
+      "received_at": "2026-11-02T08:00:00Z",
+      "text": "Калининград, Лесная 12. Протечку крыши устранили, подъезд 1.",
+      "author_ref": "u1"
+    },
+    {
+      "id": "C08",
+      "received_at": "2026-11-03T08:00:00Z",
+      "text": "Калининград, Лесная 12. После ремонта крыши снова течёт, подъезд 1.",
+      "author_ref": "u1"
+    },
+    {
+      "id": "C09",
+      "received_at": "2026-11-03T09:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт сломался, подъезд 3.",
+      "author_ref": "u5"
+    },
+    {
+      "id": "C10",
+      "received_at": "2026-11-03T10:00:00Z",
+      "text": "Нет отопления, батареи холодные."
+    },
+    {
+      "id": "C11",
+      "received_at": "2026-11-03T11:00:00Z",
+      "text": "Лесная 12. Нет отопления."
+    },
+    {
+      "id": "C12",
+      "received_at": "2026-11-03T12:00:00Z",
+      "text": "Советск, Лесная 12. Нет отопления.",
+      "author_ref": "u6"
+    },
+    {
+      "id": "C13",
+      "received_at": "2026-11-03T13:00:00Z",
+      "text": "Калининград, Лесная 12 и Лесная 12А. Не вывозят мусор."
+    },
+    {
+      "id": "C14",
+      "received_at": "2026-11-03T14:00:00Z",
+      "text": "Калининград, Лесная 120. Не работает лифт."
+    },
+    {
+      "id": "C15",
+      "received_at": "2026-11-03T15:00:00Z",
+      "text": "Калининград, Лесная 12/1. Не работает лифт."
+    },
+    {
+      "id": "C16",
+      "received_at": "2026-11-03T16:00:00Z",
+      "text": "Калининград, Лесная 12. Нет отопления; лифт сломан, подъезд 1.",
+      "author_ref": "u7"
+    },
+    {
+      "id": "C17",
+      "received_at": "2026-11-04T08:00:00Z",
+      "text": "Калининград, Лесная 12. Отопление восстановили, но лифт не работает, подъезд 1.",
+      "author_ref": "u7"
+    },
+    {
+      "id": "C18",
+      "received_at": "2026-11-04T09:00:00Z",
+      "text": "Калининград, Лесная 12. Проблем с отоплением нет.",
+      "author_ref": "u8"
+    },
+    {
+      "id": "C19",
+      "received_at": "2026-11-04T10:00:00Z",
+      "text": "Калининград, Лесная 12. Прошлой зимой не было отопления.",
+      "author_ref": "u9"
+    },
+    {
+      "id": "C20",
+      "received_at": "2026-11-04T11:00:00Z",
+      "text": "Ужасное обслуживание! Сделайте что-нибудь!"
+    },
+    {
+      "id": "C21",
+      "received_at": "2026-11-04T12:00:00Z",
+      "text": "Лифт сломан, подъезд 1.",
+      "building_id": "K12",
+      "author_ref": "u10"
+    },
+    {
+      "id": "C22",
+      "received_at": "2026-11-04T13:00:00Z",
+      "text": "Калининград, Лесная 12А. Нет горячей воды.",
+      "building_id": "K12"
+    },
+    {
+      "id": "C23",
+      "received_at": "2026-11-04T14:00:00Z",
+      "text": "Калининград, Лесная 12. Ржавая вода из крана."
+    },
+    {
+      "id": "C24",
+      "received_at": "2026-11-04T15:00:00Z",
+      "text": "Калининград, Лесная 12. Нет света.",
+      "author_ref": "u1"
+    },
+    {
+      "id": "C25",
+      "received_at": "2026-11-04T16:00:00Z",
+      "text": "Калининград, Лесная 12. Не вывозят мусор, контейнеры переполнены.",
+      "author_ref": "u2"
+    },
+    {
+      "id": "C26",
+      "received_at": "2026-11-05T08:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт не починили, подъезд 1.",
+      "author_ref": "u11"
+    },
+    {
+      "id": "C27",
+      "received_at": "2026-11-05T09:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт починили, подъезд 3.",
+      "author_ref": "u5"
+    },
+    {
+      "id": "C28",
+      "received_at": "2026-11-05T10:00:00Z",
+      "text": "Калининград, Лесная 12. Опять лифт сломан после ремонта, подъезд 3.",
+      "author_ref": "u5"
+    },
+    {
+      "id": "C29",
+      "received_at": "2026-11-05T11:00:00Z",
+      "text": "Калининград, Лесная 12. Батареи холодные.",
+      "author_ref": "u12"
+    },
+    {
+      "id": "C30",
+      "received_at": "2026-11-05T12:00:00Z",
+      "text": "Калининград, Лесная 12. Воды нет второй день.",
+      "author_ref": "u13"
+    },
+    {
+      "id": "C31",
+      "received_at": "2026-11-20T08:00:00Z",
+      "text": "Калининград, Лесная 12А. Течёт крыша.",
+      "author_ref": "u4"
+    },
+    {
+      "id": "C32",
+      "received_at": "2026-11-20T09:00:00Z",
+      "text": "Калининград, Лесная 12А. Мокрая стена после дождя.",
+      "author_ref": "u14"
+    },
+    {
+      "id": "C33",
+      "received_at": "2026-11-20T10:00:00Z",
+      "text": "Калининград, Лесная 12А. Мусор не вывезли.",
+      "author_ref": "u14"
+    },
+    {
+      "id": "C34",
+      "received_at": "2026-11-20T11:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт сломан.",
+      "author_ref": "u15"
+    },
+    {
+      "id": "C35",
+      "received_at": "2026-11-20T12:00:00Z",
+      "text": "Калининград, Лесная 12. Лифт сломан.",
+      "author_ref": "u16"
+    },
+    {
+      "id": "C36",
+      "received_at": "2026-11-20T13:00:00Z",
+      "text": "Калининград, Лесная 12. Крышу починили; протечка снова появилась.",
+      "author_ref": "u17"
+    }
+  ],
+  "expectations": {
+    "complaints": {
+      "C01": {
+        "building_id": "K12"
+      },
+      "C02": {
+        "building_id": "K12"
+      },
+      "C03": {
+        "building_id": "K12",
+        "duplicate_of": "C01"
+      },
+      "C04": {
+        "building_id": "K12"
+      },
+      "C05": {
+        "building_id": "K12A"
+      },
+      "C06": {
+        "building_id": "K12C1"
+      },
+      "C07": {
+        "building_id": "K12",
+        "states": {
+          "roof_leak": "reported_resolved"
+        }
+      },
+      "C08": {
+        "building_id": "K12",
+        "states": {
+          "roof_leak": "recurrence"
+        }
+      },
+      "C09": {
+        "building_id": "K12"
+      },
+      "C10": {
+        "building_id": null
+      },
+      "C11": {
+        "building_id": null
+      },
+      "C12": {
+        "building_id": "S12"
+      },
+      "C13": {
+        "building_id": null
+      },
+      "C14": {
+        "building_id": null
+      },
+      "C15": {
+        "building_id": null
+      },
+      "C16": {
+        "building_id": "K12",
+        "categories": [
+          "elevator",
+          "heating"
+        ]
+      },
+      "C17": {
+        "building_id": "K12",
+        "states": {
+          "heating": "reported_resolved",
+          "elevator": "ongoing"
+        }
+      },
+      "C18": {
+        "building_id": "K12"
+      },
+      "C19": {
+        "building_id": "K12",
+        "states": {
+          "heating": "unclear"
+        }
+      },
+      "C20": {
+        "building_id": null,
+        "categories": []
+      },
+      "C21": {
+        "building_id": "K12"
+      },
+      "C22": {
+        "building_id": null
+      },
+      "C23": {
+        "building_id": "K12"
+      },
+      "C24": {
+        "building_id": "K12"
+      },
+      "C25": {
+        "building_id": "K12"
+      },
+      "C26": {
+        "building_id": "K12",
+        "states": {
+          "elevator": "ongoing"
+        }
+      },
+      "C27": {
+        "building_id": "K12"
+      },
+      "C28": {
+        "building_id": "K12"
+      },
+      "C29": {
+        "building_id": "K12"
+      },
+      "C30": {
+        "building_id": "K12"
+      },
+      "C31": {
+        "building_id": "K12A"
+      },
+      "C32": {
+        "building_id": "K12A"
+      },
+      "C33": {
+        "building_id": "K12A"
+      },
+      "C34": {
+        "building_id": "K12"
+      },
+      "C35": {
+        "building_id": "K12",
+        "duplicate_of": "C34"
+      },
+      "C36": {
+        "building_id": "K12",
+        "states": {
+          "roof_leak": "unclear"
+        }
+      }
+    },
+    "pairs": [
+      {
+        "a": "C01",
+        "b": "C02",
+        "category": "roof_leak",
+        "same_incident": true
+      },
+      {
+        "a": "C01",
+        "b": "C05",
+        "category": "roof_leak",
+        "same_incident": false
+      },
+      {
+        "a": "C01",
+        "b": "C06",
+        "category": "roof_leak",
+        "same_incident": false
+      },
+      {
+        "a": "C01",
+        "b": "C08",
+        "category": "roof_leak",
+        "same_incident": false
+      },
+      {
+        "a": "C04",
+        "b": "C09",
+        "category": "elevator",
+        "same_incident": false
+      },
+      {
+        "a": "C04",
+        "b": "C21",
+        "category": "elevator",
+        "same_incident": true
+      },
+      {
+        "a": "C09",
+        "b": "C28",
+        "category": "elevator",
+        "same_incident": false
+      },
+      {
+        "a": "C05",
+        "b": "C31",
+        "category": "roof_leak",
+        "same_incident": false
+      },
+      {
+        "a": "C31",
+        "b": "C32",
+        "category": "roof_leak",
+        "same_incident": true
+      },
+      {
+        "a": "C16",
+        "b": "C29",
+        "category": "heating",
+        "same_incident": false
+      },
+      {
+        "a": "C23",
+        "b": "C30",
+        "category": "water",
+        "same_incident": true
+      },
+      {
+        "a": "C04",
+        "b": "C26",
+        "category": "elevator",
+        "same_incident": true
+      }
+    ]
+  }
+}
