@@ -116,7 +116,7 @@ PROMPT = """Ты извлекаешь факты из обращений ЖКХ.
 class OpenAIExtractor:
     """Works with an OpenAI-compatible endpoint, including local Ollama /v1."""
 
-    def __init__(self, base_url, model, timeout=60):
+    def __init__(self, base_url, model, timeout=60, max_tokens=1800):
         parts = urlsplit(base_url)
         if (
             parts.scheme not in ("http", "https")
@@ -129,6 +129,19 @@ class OpenAIExtractor:
             raise ValueError("invalid model base URL")
         if not model.strip():
             raise ValueError("model must not be empty")
+        if (
+            isinstance(timeout, bool)
+            or not isinstance(timeout, (int, float))
+            or not 0 < timeout <= 3600
+        ):
+            raise ValueError("model timeout must be in (0, 3600] seconds")
+        if (
+            isinstance(max_tokens, bool)
+            or not isinstance(max_tokens, int)
+            or not 1 <= max_tokens <= 4096
+        ):
+            raise ValueError("max_tokens must be in 1..4096")
+        self.max_tokens = max_tokens
         self.url, self.model, self.timeout = (
             base_url.rstrip("/") + "/chat/completions",
             model,
@@ -140,7 +153,7 @@ class OpenAIExtractor:
         payload = {
             "model": self.model,
             "temperature": 0,
-            "max_tokens": 1800,
+            "max_tokens": self.max_tokens,
             "response_format": {"type": "json_object"},
             "messages": [
                 {"role": "system", "content": PROMPT},
@@ -165,6 +178,9 @@ class OpenAIExtractor:
             ):
                 raise ValueError("model did not complete normally")
             return validate_extraction(json.loads(choice["message"]["content"]), text)
+        except error.HTTPError as exc:
+            exc.close()
+            raise ValueError("model request or response validation failed") from exc
         except (
             error.URLError,
             TimeoutError,

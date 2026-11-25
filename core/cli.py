@@ -45,6 +45,8 @@ def main(argv=None):
     parser.add_argument("--base-url", default="http://localhost:11434/v1")
     parser.add_argument("--model", default=None)
     parser.add_argument("--window-days", type=int, default=7)
+    parser.add_argument("--llm-timeout", type=float, default=60)
+    parser.add_argument("--llm-max-tokens", type=int, default=1800)
     args = parser.parse_args(argv)
     try:
         if Path(args.input).resolve() == Path(args.output).resolve():
@@ -55,7 +57,12 @@ def main(argv=None):
         extractor = (
             RulesExtractor()
             if args.extractor == "rules"
-            else OpenAIExtractor(args.base_url, args.model)
+            else OpenAIExtractor(
+                args.base_url,
+                args.model,
+                timeout=args.llm_timeout,
+                max_tokens=args.llm_max_tokens,
+            )
         )
         report = analyze(data, extractor, args.window_days)
         result = evaluate(data, report) if args.command == "evaluate" else report
