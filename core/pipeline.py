@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from . import __version__
 from .address import resolve_building
-from .extract import RulesExtractor, validate_extraction
+from .extract import ExtractionError, RulesExtractor, validate_extraction
 from .models import load_input, text_key
 
 
@@ -47,7 +47,16 @@ def analyze(data, extractor=None, window_days=7):
             record["facts"] = validate_extraction(
                 extractor.extract(complaint.text), complaint.text
             )["facts"]
-        except Exception:
+        except Exception as exc:
+            record["extraction_error"] = (
+                exc.detail
+                if isinstance(exc, ExtractionError)
+                else {
+                    "stage": "extractor",
+                    "code": "unexpected_extractor_error",
+                    "message": "Extractor failed; no automatic fallback",
+                }
+            )
             record["extraction_status"] = "error"
             record["review_reasons"].append("extraction_failed_no_automatic_fallback")
             continue

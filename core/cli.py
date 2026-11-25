@@ -81,6 +81,13 @@ def main(argv=None):
             )
         )
         if report["stats"]["extraction_errors"]:
+            for record in report["complaints"]:
+                if record["extraction_status"] == "error":
+                    failure = record.get("extraction_error", {})
+                    print(
+                        f"Extraction error {record['id']}: {failure.get('stage', 'unknown')}/{failure.get('code', 'unknown')}",
+                        file=sys.stderr,
+                    )
             print(
                 "Partial result: model/extraction errors require review",
                 file=sys.stderr,

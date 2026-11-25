@@ -13,7 +13,12 @@ from unittest.mock import MagicMock, patch
 from urllib import error, request
 
 from core.extract import OpenAIExtractor, RulesExtractor
-from core.local_server import TransformersEngine, make_handler, parse_request
+from core.local_server import (
+    InputBudgetError,
+    TransformersEngine,
+    make_handler,
+    parse_request,
+)
 
 
 def payload():
@@ -110,6 +115,20 @@ class LocalServerTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "request or response"),
         ):
             OpenAIExtractor(url + "/v1", "gemma-local").extract("Лифт сломан")
+
+    def test_value_error_from_inference_is_not_context_error(self):
+        engine = FakeEngine()
+        engine.failure = ValueError("private inference failure")
+        with bridge(engine) as url:
+            result = OpenAIExtractor(url + "/v1", "gemma-local").diagnose("Лифт сломан")
+        self.assertEqual(result["http_status"], 500)
+
+    def test_input_budget_error_has_correct_status(self):
+        engine = FakeEngine()
+        engine.failure = InputBudgetError("too long")
+        with bridge(engine) as url:
+            result = OpenAIExtractor(url + "/v1", "gemma-local").diagnose("Лифт сломан")
+        self.assertEqual(result["http_status"], 400)
 
     def test_invalid_http_request(self):
         engine = FakeEngine()

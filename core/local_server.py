@@ -9,6 +9,7 @@ import json
 import logging
 import os
 import threading
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -48,6 +49,10 @@ def parse_request(payload, model_name, max_new_tokens):
         + messages[1]["content"]
     )
     return prompt, min(tokens, max_new_tokens)
+
+
+class InputBudgetError(ValueError):
+    """Only explicit input/context budget errors map to HTTP 400."""
 
 
 class TransformersEngine:
@@ -119,13 +124,13 @@ class TransformersEngine:
         inputs = self.tokenizer(encoded, add_special_tokens=False, return_tensors="pt")
         input_length = inputs["input_ids"].shape[1]
         if input_length > self.max_input_tokens:
-            raise ValueError("input exceeds token budget; no silent truncation")
+            raise InputBudgetError("input exceeds token budget; no silent truncation")
         context_limit = getattr(self.model.config, "max_position_embeddings", None)
         if (
             isinstance(context_limit, int)
             and input_length + max_new_tokens > context_limit
         ):
-            raise ValueError("input plus generation exceeds model context")
+            raise InputBudgetError("input plus generation exceeds model context")
         inputs = {k: v.to(self.input_device) for k, v in inputs.items()}
         with self.torch.inference_mode():
             output = self.model.generate(
@@ -184,9 +189,18 @@ def make_handler(engine, model_name="gemma-local", max_new_tokens=1024):
             if not lock.acquire(blocking=False):
                 self.send_json(503, {"error": "model_busy"})
                 return
+            started = time.monotonic()
+            LOG.info("Generation started (max_new_tokens=%d)", budget)
             try:
                 text, finish, input_count, output_count = engine.generate(
                     prompt, budget
+                )
+                LOG.info(
+                    "Generation finished: reason=%s input=%d output=%d elapsed=%.2fs",
+                    finish,
+                    input_count,
+                    output_count,
+                    time.monotonic() - started,
                 )
                 self.send_json(
                     200,
@@ -206,7 +220,8 @@ def make_handler(engine, model_name="gemma-local", max_new_tokens=1024):
                         },
                     },
                 )
-            except ValueError:
+            except InputBudgetError:
+                LOG.warning("Generation rejected: input/context budget exceeded")
                 self.send_json(400, {"error": "input_or_context_budget_exceeded"})
             except Exception as exc:
                 # Log the exception type only: provider errors may embed source text.

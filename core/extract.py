@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import time
 from urllib import error, request
 from urllib.parse import urlsplit
 
@@ -113,6 +114,16 @@ PROMPT = """Ты извлекаешь факты из обращений ЖКХ.
 Упоминание исправного оборудования не является новой проблемой. Нет подходящих сведений — facts: []."""
 
 
+class ExtractionError(ValueError):
+    """Safe structured error: no provider body or source text in its message."""
+
+    def __init__(self, detail):
+        self.detail = detail
+        super().__init__(
+            "model request or response validation failed: " + detail["code"]
+        )
+
+
 class OpenAIExtractor:
     """Works with an OpenAI-compatible endpoint, including local Ollama /v1."""
 
@@ -150,6 +161,30 @@ class OpenAIExtractor:
         self.name = "openai-compatible:" + model
 
     def extract(self, text):
+        result = self.diagnose(text)
+        if result["status"] == "error":
+            raise ExtractionError(result["error"])
+        return result["extraction"]
+
+    def diagnose(self, text, include_content=False):
+        """One identical request, with stage diagnostics. Raw output is opt-in only."""
+        started = time.monotonic()
+        result = {
+            "status": "error",
+            "model": self.model,
+            "requested_max_tokens": self.max_tokens,
+            "timeout_seconds": self.timeout,
+        }
+
+        def failure(stage, code, message, **extra):
+            result["error"] = {
+                "stage": stage,
+                "code": code,
+                "message": message,
+                **extra,
+            }
+            return result
+
         payload = {
             "model": self.model,
             "temperature": 0,
@@ -165,33 +200,105 @@ class OpenAIExtractor:
             headers["Authorization"] = "Bearer " + os.environ["LLM_API_KEY"]
         req = request.Request(self.url, json.dumps(payload).encode(), headers=headers)
         try:
-            # No automatic redirects: don't forward complaint text or credentials to another endpoint.
-            opener = request.build_opener(NoRedirect)
-            with opener.open(req, timeout=self.timeout) as response:
-                raw = response.read(1000001)
+            try:
+                # Never redirect complaint text or credentials to another endpoint.
+                opener = request.build_opener(NoRedirect)
+                with opener.open(req, timeout=self.timeout) as response:
+                    result["http_status"] = response.status
+                    raw = response.read(1000001)
                 if len(raw) > 1000000:
-                    raise ValueError("model response exceeds 1 MB")
+                    return failure(
+                        "envelope", "response_too_large", "Response exceeds 1 MB"
+                    )
+            except error.HTTPError as exc:
+                status = exc.code
+                exc.close()
+                result["http_status"] = status
+                return failure(
+                    "transport",
+                    "http_error",
+                    "Server returned an HTTP error",
+                    http_status=status,
+                )
+            except error.URLError as exc:
+                code = (
+                    "timeout"
+                    if isinstance(exc.reason, TimeoutError)
+                    else "connection_error"
+                )
+                return failure("transport", code, "Connection failed or timed out")
+            except TimeoutError:
+                return failure(
+                    "transport",
+                    "timeout",
+                    "Client timed out; server may still be generating",
+                )
+            except OSError:
+                return failure("transport", "connection_error", "Connection failed")
+            try:
                 body = json.loads(raw)
-            choice = body["choices"][0]
-            if choice.get("finish_reason") != "stop" or choice["message"].get(
-                "refusal"
-            ):
-                raise ValueError("model did not complete normally")
-            return validate_extraction(json.loads(choice["message"]["content"]), text)
-        except error.HTTPError as exc:
-            exc.close()
-            raise ValueError("model request or response validation failed") from exc
-        except (
-            error.URLError,
-            TimeoutError,
-            OSError,
-            ValueError,
-            KeyError,
-            IndexError,
-            TypeError,
-        ) as exc:
-            # Do not put provider response bodies or secrets into reports.
-            raise ValueError("model request or response validation failed") from exc
+                choices = body["choices"]
+                choice = choices[0]
+                message = choice["message"]
+                content = message["content"]
+                finish = choice.get("finish_reason")
+                if not isinstance(content, str) or (
+                    finish is not None and not isinstance(finish, str)
+                ):
+                    raise TypeError("invalid completion envelope")
+            except (ValueError, KeyError, IndexError, TypeError):
+                return failure(
+                    "envelope",
+                    "invalid_envelope",
+                    "Invalid chat/completions response structure",
+                )
+            result["finish_reason"] = finish
+            usage = body.get("usage", {})
+            if isinstance(usage, dict):
+                result["usage"] = {
+                    k: v
+                    for k, v in usage.items()
+                    if k in ("prompt_tokens", "completion_tokens", "total_tokens")
+                    and type(v) is int
+                    and v >= 0
+                }
+            if include_content:
+                result["raw_model_content"] = content
+            if message.get("refusal"):
+                return failure("completion", "refusal", "Model refused the request")
+            if finish == "length":
+                return failure(
+                    "completion",
+                    "truncated",
+                    "Generation hit a token limit; partial JSON is not accepted",
+                )
+            if finish != "stop":
+                return failure(
+                    "completion", "not_stopped", "Model did not finish with stop"
+                )
+            try:
+                parsed = json.loads(content)
+            except ValueError as exc:
+                # JSONDecodeError details contain position, not the source text itself.
+                detail = (
+                    {"line": exc.lineno, "column": exc.colno}
+                    if isinstance(exc, json.JSONDecodeError)
+                    else {}
+                )
+                return failure(
+                    "model_json",
+                    "invalid_json",
+                    "Model content is not a JSON document",
+                    **detail,
+                )
+            try:
+                extraction = validate_extraction(parsed, text)
+            except ValueError as exc:
+                return failure("facts_validation", "invalid_facts", str(exc))
+            result.update(status="ok", extraction=extraction)
+            return result
+        finally:
+            result["elapsed_seconds"] = round(time.monotonic() - started, 3)
 
 
 class NoRedirect(request.HTTPRedirectHandler):
