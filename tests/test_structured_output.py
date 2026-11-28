@@ -67,8 +67,12 @@ class StructuredOutputTests(unittest.TestCase):
         library.JsonSchemaParser = MagicMock(
             side_effect=[sentinel.parser1, sentinel.parser2]
         )
+        library.CharacterLevelParserConfig = MagicMock(
+            side_effect=[sentinel.config1, sentinel.config2]
+        )
+        tokenizer_data = SimpleNamespace(tokenizer_alphabet='abcте"')
         integration.build_token_enforcer_tokenizer_data = MagicMock(
-            return_value=sentinel.tokenizer_data
+            return_value=tokenizer_data
         )
         integration.build_transformers_prefix_allowed_tokens_fn = MagicMock(
             side_effect=[sentinel.prefix1, sentinel.prefix2]
@@ -97,8 +101,18 @@ class StructuredOutputTests(unittest.TestCase):
             sentinel.tokenizer
         )
         calls = integration.build_transformers_prefix_allowed_tokens_fn.call_args_list
-        self.assertEqual(calls[0].args, (sentinel.tokenizer_data, sentinel.parser1))
-        self.assertEqual(calls[1].args, (sentinel.tokenizer_data, sentinel.parser2))
+        self.assertEqual(calls[0].args, (tokenizer_data, sentinel.parser1))
+        self.assertEqual(calls[1].args, (tokenizer_data, sentinel.parser2))
+        self.assertEqual(library.CharacterLevelParserConfig.call_count, 2)
+        for call in library.CharacterLevelParserConfig.call_args_list:
+            self.assertEqual(
+                call.kwargs, {"alphabet": tokenizer_data.tokenizer_alphabet}
+            )
+        parser_calls = library.JsonSchemaParser.call_args_list
+        self.assertEqual(parser_calls[0].args, (extraction_schema(),))
+        self.assertEqual(parser_calls[1].args, (extraction_schema(),))
+        self.assertEqual(parser_calls[0].kwargs, {"config": sentinel.config1})
+        self.assertEqual(parser_calls[1].kwargs, {"config": sentinel.config2})
 
     def test_missing_library_fails_not_silently_falls_back(self):
         original = builtins.__import__

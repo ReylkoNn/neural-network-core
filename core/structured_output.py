@@ -53,7 +53,7 @@ def extraction_schema():
 class StructuredDecoder:
     def __init__(self, tokenizer):
         try:
-            from lmformatenforcer import JsonSchemaParser
+            from lmformatenforcer import CharacterLevelParserConfig, JsonSchemaParser
             from lmformatenforcer.integrations.transformers import (
                 build_token_enforcer_tokenizer_data,
                 build_transformers_prefix_allowed_tokens_fn,
@@ -65,13 +65,17 @@ class StructuredDecoder:
                 "do not replace torch or transformers."
             ) from exc
         self._parser = JsonSchemaParser
+        self._parser_config = CharacterLevelParserConfig
         self._build_prefix = build_transformers_prefix_allowed_tokens_fn
         # Gemma has a large vocabulary: this can take time, but only once per startup.
         self._tokenizer_data = build_token_enforcer_tokenizer_data(tokenizer)
         self.library_version = version("lm-format-enforcer")
 
     def generation_kwargs(self):
-        parser = self._parser(extraction_schema())
+        # LMFE 0.11.3 caches the alphabet for minLength strings at construction.
+        # Setting parser.config later (as TokenEnforcer does) is too late for it.
+        config = self._parser_config(alphabet=self._tokenizer_data.tokenizer_alphabet)
+        parser = self._parser(extraction_schema(), config=config)
         return {
             "prefix_allowed_tokens_fn": self._build_prefix(self._tokenizer_data, parser)
         }
