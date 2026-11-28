@@ -170,6 +170,7 @@ class LocalServerTests(unittest.TestCase):
                 cpu_memory="24GiB",
                 offload_dir=tmp,
                 model_name="gemma-local",
+                output_mode="prompt",
             )
             engine = TransformersEngine(args)
             options = transformers.AutoModelForCausalLM.from_pretrained.call_args.kwargs

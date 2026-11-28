@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "description": "Real model response to the repository synthetic C01 smoke example, supplied by the user. No credentials or local paths.",
+  "source_text": "Калининград, Лесная 12. Течёт крыша, подъезд 1.",
+  "raw_model_content": "```json\n{\"facts\": [{\"category\": \"roof_leak\", \"state\": \"reported_resolved\", \"evidence\": [{\"field\": \"category\", \"quote\": \"течёт крыша\"}, {\"field\": \"state\", \"quote\": \"подъезд 1\"}]}]}\n```",
+  "manual_expectation": {
+    "category": "roof_leak",
+    "state": "ongoing"
+  },
+  "model_claim": {
+    "facts": [
+      {
+        "category": "roof_leak",
+        "state": "reported_resolved",
+        "evidence": [
+          {
+            "field": "category",
+            "quote": "течёт крыша"
+          },
+          {
+            "field": "state",
+            "quote": "подъезд 1"
+          }
+        ]
+      }
+    ]
+  }
+}

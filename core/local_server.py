@@ -13,6 +13,8 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from .structured_output import StructuredDecoder
+
 LOG = logging.getLogger(__name__)
 MAX_BODY_BYTES = 100_000
 
@@ -81,6 +83,16 @@ class TransformersEngine:
         self.tokenizer = AutoTokenizer.from_pretrained(
             str(path), local_files_only=True, trust_remote_code=False
         )
+        self.decoder = None
+        if args.output_mode == "schema":
+            LOG.info(
+                "Preparing JSON schema tokenizer cache; first startup can take time"
+            )
+            self.decoder = StructuredDecoder(self.tokenizer)
+            LOG.info(
+                "JSON schema decoder ready (lm-format-enforcer %s)",
+                self.decoder.library_version,
+            )
         LOG.info("Loading local weights; no downloads, no explicit 4/8-bit loading")
         options = {
             "local_files_only": True,
@@ -111,7 +123,11 @@ class TransformersEngine:
                 ).items()
             },
             "quantization": "no explicit 4/8-bit loading",
-            "json_constrained_decoding": False,
+            "output_mode": args.output_mode,
+            "json_constrained_decoding": self.decoder is not None,
+            "format_enforcer_version": self.decoder.library_version
+            if self.decoder
+            else None,
         }
 
     def generate(self, prompt, max_new_tokens):
@@ -132,9 +148,13 @@ class TransformersEngine:
         ):
             raise InputBudgetError("input plus generation exceeds model context")
         inputs = {k: v.to(self.input_device) for k, v in inputs.items()}
+        generation_kwargs = self.decoder.generation_kwargs() if self.decoder else {}
         with self.torch.inference_mode():
             output = self.model.generate(
-                **inputs, max_new_tokens=max_new_tokens, do_sample=False
+                **inputs,
+                max_new_tokens=max_new_tokens,
+                do_sample=False,
+                **generation_kwargs,
             )
         generated = output[0, input_length:]
         eos = self.model.generation_config.eos_token_id
@@ -247,6 +267,12 @@ def main(argv=None):
     parser.add_argument("--model-name", default="gemma-local")
     parser.add_argument("--port", type=int, default=8001)
     parser.add_argument("--device", choices=("auto", "cpu"), default="auto")
+    parser.add_argument(
+        "--output-mode",
+        choices=("prompt", "schema"),
+        default="prompt",
+        help="schema uses optional lm-format-enforcer; missing dependency is an error",
+    )
     parser.add_argument("--gpu-memory", default="4GiB")
     parser.add_argument("--cpu-memory", default="24GiB")
     parser.add_argument("--offload-dir", default="reports/hf-offload")
