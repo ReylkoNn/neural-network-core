@@ -184,7 +184,9 @@ def analyze(data, extractor=None, window_days=7):
             and i["within_reference_window"]
         ]
         # An inspection queue heuristic, NOT an accident probability or confirmed danger.
-        count = sum(i["nonduplicate_report_count"] for i in active)
+        # A multi-category complaint can belong to multiple proposals, but it is
+        # still a single source record in the building-level report counter.
+        count = len({identifier for i in active for identifier in i["complaint_ids"]})
         summaries.append(
             {
                 "building_id": building.id,
