@@ -352,6 +352,7 @@ python -m unittest discover -s tests_optional -v
 | Архитектура прототипа | [ARCHITECTURE](docs/ARCHITECTURE.md) |
 | Данные, разметка и независимая оценка | [DATASET](docs/DATASET.md) |
 | Подробная проверка Windows | [TESTING_WINDOWS](docs/TESTING_WINDOWS.md) |
+| Загрузка RuBERT и E5 с кэшами вне C: | [MODEL_DOWNLOAD_WINDOWS](docs/MODEL_DOWNLOAD_WINDOWS.md) |
 | Локальный эксперимент Gemma | [LOCAL_TRANSFORMERS](docs/LOCAL_TRANSFORMERS.md) |
 | Разбор обрыва на кириллице и исправление | [DEBUG_SCHEMA_STOP](docs/DEBUG_SCHEMA_STOP.md) |
 | Показ текущего прототипа команде | [DEMO](docs/DEMO.md) |
