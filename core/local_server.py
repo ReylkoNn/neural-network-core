@@ -13,6 +13,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from .generation_trace import GenerationTrace
 from .structured_output import StructuredDecoder
 
 LOG = logging.getLogger(__name__)
@@ -74,6 +75,7 @@ class TransformersEngine:
 
         self.torch = torch
         self.max_input_tokens = args.max_input_tokens
+        self.generation_debug_dir = args.generation_debug_dir
         gpu = args.device == "auto"
         if gpu and not torch.cuda.is_available():
             raise ValueError(
@@ -125,6 +127,7 @@ class TransformersEngine:
             "quantization": "no explicit 4/8-bit loading",
             "output_mode": args.output_mode,
             "json_constrained_decoding": self.decoder is not None,
+            "generation_debug_enabled": bool(self.generation_debug_dir),
             "format_enforcer_version": self.decoder.library_version
             if self.decoder
             else None,
@@ -149,19 +152,51 @@ class TransformersEngine:
             raise InputBudgetError("input plus generation exceeds model context")
         inputs = {k: v.to(self.input_device) for k, v in inputs.items()}
         generation_kwargs = self.decoder.generation_kwargs() if self.decoder else {}
-        with self.torch.inference_mode():
-            output = self.model.generate(
-                **inputs,
-                max_new_tokens=max_new_tokens,
-                do_sample=False,
-                **generation_kwargs,
-            )
-        generated = output[0, input_length:]
         eos = self.model.generation_config.eos_token_id
         eos = eos if isinstance(eos, (list, tuple)) else [eos]
-        stopped = len(generated) > 0 and generated[-1].item() in eos
-        text = self.tokenizer.decode(generated, skip_special_tokens=True).strip()
-        return text, "stop" if stopped else "length", input_length, len(generated)
+        trace = None
+        generated_ids = text = raw_text = exception_type = None
+        try:
+            if self.generation_debug_dir:
+                trace = GenerationTrace(input_length, eos)
+                generation_kwargs = trace.instrument(generation_kwargs, self.torch)
+            with self.torch.inference_mode():
+                output = self.model.generate(
+                    **inputs,
+                    max_new_tokens=max_new_tokens,
+                    do_sample=False,
+                    **generation_kwargs,
+                )
+            generated = output[0, input_length:]
+            stopped = len(generated) > 0 and generated[-1].item() in eos
+            text = self.tokenizer.decode(generated, skip_special_tokens=True).strip()
+            if trace is not None:
+                generated_ids = generated.tolist()
+                raw_text = self.tokenizer.decode(
+                    generated,
+                    skip_special_tokens=False,
+                    clean_up_tokenization_spaces=False,
+                )
+            return text, "stop" if stopped else "length", input_length, len(generated)
+        except Exception as exc:
+            exception_type = type(exc).__name__
+            raise
+        finally:
+            if trace is not None:
+                try:
+                    target = trace.save(
+                        self.generation_debug_dir,
+                        self.info,
+                        generated_ids,
+                        text,
+                        raw_text,
+                        exception_type,
+                    )
+                    LOG.info("Generation diagnostic saved: %s", target)
+                except (OSError, TypeError, ValueError):
+                    LOG.warning(
+                        "Could not save generation diagnostic; original result unchanged"
+                    )
 
 
 def make_handler(engine, model_name="gemma-local", max_new_tokens=1024):
@@ -276,6 +311,11 @@ def main(argv=None):
     parser.add_argument("--gpu-memory", default="4GiB")
     parser.add_argument("--cpu-memory", default="24GiB")
     parser.add_argument("--offload-dir", default="reports/hf-offload")
+    parser.add_argument(
+        "--generation-debug-dir",
+        default=None,
+        help="Opt-in token/score diagnostics; use synthetic data only",
+    )
     parser.add_argument("--max-input-tokens", type=int, default=4096)
     parser.add_argument("--max-new-tokens", type=int, default=1024)
     args = parser.parse_args(argv)

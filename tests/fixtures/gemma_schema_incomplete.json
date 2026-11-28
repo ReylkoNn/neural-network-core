@@ -1,0 +1,20 @@
+{
+  "synthetic": true,
+  "description": "Captured incomplete schema-mode reply to synthetic C01. Cause unknown; stop is not proof of complete JSON.",
+  "source_text": "Калининград, Лесная 12. Течёт крыша, подъезд 1.",
+  "raw_model_content": "{\"facts\": [{\"category\": \"roof_leak\", \"state\": \"reported_resolved\", \"evidence\": [{\"field\": \"category\", \"quote\": \"те",
+  "finish_reason": "stop",
+  "usage": {
+    "prompt_tokens": 240,
+    "completion_tokens": 44,
+    "total_tokens": 284
+  },
+  "elapsed_seconds": 19.433,
+  "error": {
+    "stage": "model_json",
+    "code": "invalid_json",
+    "message": "Model content is not a JSON document",
+    "line": 1,
+    "column": 112
+  }
+}

@@ -18,6 +18,7 @@ from core.structured_output import StructuredDecoder, extraction_schema
 def fake_engine(decoder=None):
     engine = TransformersEngine.__new__(TransformersEngine)
     engine.decoder = decoder
+    engine.generation_debug_dir = None
     engine.torch = MagicMock()
     engine.max_input_tokens = 4096
     engine.input_device = "cpu"
@@ -154,6 +155,96 @@ class StructuredOutputTests(unittest.TestCase):
                 self.fixture["source_text"]
             )
         self.assertEqual(result["error"]["code"], "invalid_json")
+
+    def test_actual_schema_stop_with_incomplete_json_is_rejected(self):
+        fixture = (
+            Path(__file__).resolve().parent / "fixtures/gemma_schema_incomplete.json"
+        )
+        captured = json.loads(fixture.read_text(encoding="utf-8"))
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.status = 200
+        response.read.return_value = json.dumps(
+            {
+                "choices": [
+                    {
+                        "message": {"content": captured["raw_model_content"]},
+                        "finish_reason": captured["finish_reason"],
+                    }
+                ],
+                "usage": captured["usage"],
+            }
+        ).encode()
+        opener = MagicMock()
+        opener.open.return_value = response
+        with patch("core.extract.request.build_opener", return_value=opener):
+            result = OpenAIExtractor("http://localhost/v1", "test").diagnose(
+                captured["source_text"], include_content=True
+            )
+        self.assertEqual(result["error"]["code"], "invalid_json")
+        self.assertEqual(result["error"]["column"], 112)
+        self.assertEqual(result["finish_reason"], "stop")
+        self.assertEqual(result["raw_model_content"], captured["raw_model_content"])
+
+    def test_engine_debug_uses_instrumentation_and_saves_result(self):
+        engine = fake_engine()
+        engine.generation_debug_dir = "reports/private"
+        engine.info = {"model": "fake"}
+        generated = engine.model.generate.return_value.__getitem__.return_value
+        generated.tolist.return_value = [3, 4, 1]
+        with patch("core.local_server.GenerationTrace") as trace_type:
+            trace = trace_type.return_value
+            trace.instrument.return_value = {"logits_processor": [sentinel.observer]}
+            result = engine.generate("prompt", 100)
+        self.assertEqual(result, ('{"facts":[]}', "stop", 4, 3))
+        trace_type.assert_called_once_with(4, [1, 107])
+        trace.instrument.assert_called_once_with({}, engine.torch)
+        self.assertEqual(
+            engine.model.generate.call_args.kwargs["logits_processor"],
+            [sentinel.observer],
+        )
+        trace.save.assert_called_once_with(
+            "reports/private",
+            engine.info,
+            [3, 4, 1],
+            '{"facts":[]}',
+            '{"facts":[]}',
+            None,
+        )
+
+    def test_engine_without_debug_does_not_create_trace(self):
+        with patch("core.local_server.GenerationTrace") as trace_type:
+            fake_engine().generate("prompt", 100)
+        trace_type.assert_not_called()
+
+    def test_trace_save_failure_does_not_replace_success(self):
+        engine = fake_engine()
+        engine.generation_debug_dir = "reports/private"
+        engine.info = {}
+        with patch("core.local_server.GenerationTrace") as trace_type:
+            trace_type.return_value.instrument.return_value = {}
+            trace_type.return_value.save.side_effect = OSError("disk full")
+            with self.assertLogs("core.local_server", level="WARNING"):
+                result = engine.generate("prompt", 100)
+        self.assertEqual(result[1], "stop")
+
+    def test_original_generation_error_preserved_when_trace_save_fails(self):
+        engine = fake_engine()
+        engine.generation_debug_dir = "reports/private"
+        engine.info = {}
+        error = RuntimeError("synthetic generation failure")
+        engine.model.generate.side_effect = error
+        with patch("core.local_server.GenerationTrace") as trace_type:
+            trace = trace_type.return_value
+            trace.instrument.return_value = {}
+            trace.save.side_effect = OSError("disk full")
+            with self.assertLogs("core.local_server", level="WARNING"):
+                with self.assertRaises(RuntimeError) as caught:
+                    engine.generate("prompt", 100)
+        self.assertIs(caught.exception, error)
+        trace.save.assert_called_once_with(
+            "reports/private", {}, None, None, None, "RuntimeError"
+        )
 
     def test_case_changed_quote_is_not_exact_evidence(self):
         with self.assertRaisesRegex(ValueError, "exact source substring"):
