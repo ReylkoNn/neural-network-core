@@ -1,0 +1,97 @@
+{
+  "synthetic": true,
+  "description": "Small manual probe for inspecting retrieval, NOT gold labels or a quality benchmark.",
+  "review_notes": {
+    "P01/P02": "Related heating descriptions; inspect ranking, no fixed target score.",
+    "P04/P10": "Leak returned after a repair; recurrence is not a separately extracted state here.",
+    "P04/P06": "Identical text, different trusted building IDs; similarity cannot prove one incident.",
+    "P04/P07": "Leak versus reported repair; inspect state confusion.",
+    "P04/P08": "Negation and a different problem; inspect lexical similarity.",
+    "P09": "Multiple problems; a single nearest neighbor cannot establish complete extraction.",
+    "P01/P12": "Cold radiators versus missing cold water; inspect vocabulary overlap."
+  },
+  "buildings": [
+    {
+      "id": "H1",
+      "address": "Учебная 1"
+    },
+    {
+      "id": "H2",
+      "address": "Учебная 2"
+    }
+  ],
+  "complaints": [
+    {
+      "id": "P01",
+      "text": "В квартире холодные батареи, отопление почти не работает.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P02",
+      "text": "В комнатах холодно, радиаторы едва тёплые.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P03",
+      "text": "Не работает лифт, приходится подниматься пешком.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P04",
+      "text": "После дождя течёт крыша, потолок верхнего этажа мокрый.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P05",
+      "text": "Во время осадков вода с кровли попадает в квартиру.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P06",
+      "text": "После дождя течёт крыша, потолок верхнего этажа мокрый.",
+      "building_id": "H2",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P07",
+      "text": "Крышу отремонтировали, протечка после дождя устранена.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P08",
+      "text": "Крыша не течёт. Не работает только лифт.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P09",
+      "text": "Холодные батареи и сломанный лифт.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P10",
+      "text": "Крышу ремонтировали, но после дождя она снова течёт.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P11",
+      "text": "Контейнеры переполнены, мусор давно не вывозят.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    },
+    {
+      "id": "P12",
+      "text": "Из крана не идёт холодная вода.",
+      "building_id": "H1",
+      "received_at": "2026-11-01T10:00:00Z"
+    }
+  ]
+}
