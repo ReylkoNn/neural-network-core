@@ -1,0 +1,9 @@
+# Separate Python 3.11 environment for the CPU mechanics rehearsal only.
+# Install the CPU build of torch from its official index first; see the guide.
+# Never install this file into the working Gemma/GPU environment.
+torch==2.6.0
+transformers==4.57.6
+huggingface-hub==0.36.0
+tokenizers==0.22.2
+safetensors==0.6.2
+numpy==2.2.6

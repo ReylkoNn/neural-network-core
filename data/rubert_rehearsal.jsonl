@@ -1,0 +1,18 @@
+{"id": "R01", "text": "Батареи холодные, в квартире нет отопления.", "group_id": "rehearsal-01", "categories": ["heating"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R02", "text": "Отопление восстановили, батареи снова горячие.", "group_id": "rehearsal-02", "categories": ["heating"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R03", "text": "Из крана не идёт холодная вода.", "group_id": "rehearsal-03", "categories": ["water"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R04", "text": "В подвале лопнула водопроводная труба, из неё течёт вода.", "group_id": "rehearsal-04", "categories": ["water"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R05", "text": "После дождя течёт крыша над квартирой.", "group_id": "rehearsal-05", "categories": ["roof_leak"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R06", "text": "Крышу ремонтировали, но при дожде протечка вернулась.", "group_id": "rehearsal-06", "categories": ["roof_leak"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R07", "text": "Лифт застрял между этажами и не работает.", "group_id": "rehearsal-07", "categories": ["elevator"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R08", "text": "Лифт починили, теперь он поднимается на все этажи.", "group_id": "rehearsal-08", "categories": ["elevator"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R09", "text": "Во всём доме отключилось электричество.", "group_id": "rehearsal-09", "categories": ["electricity"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R10", "text": "Из электрического щитка летят искры.", "group_id": "rehearsal-10", "categories": ["electricity"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R11", "text": "Мусорные контейнеры переполнены, отходы не вывозят.", "group_id": "rehearsal-11", "categories": ["waste"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R12", "text": "У мусорной площадки скопились мешки с отходами.", "group_id": "rehearsal-12", "categories": ["waste"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R13", "text": "Батареи холодные, а лифт не работает.", "group_id": "rehearsal-13", "categories": ["heating", "elevator"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R14", "text": "Течёт крыша. Кроме того, из крана не идёт вода.", "group_id": "rehearsal-14", "categories": ["roof_leak", "water"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R15", "text": "В доме нет электричества, возле контейнеров скопился мусор.", "group_id": "rehearsal-15", "categories": ["electricity", "waste"], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R16", "text": "В какие часы принимает управляющая организация?", "group_id": "rehearsal-16", "categories": [], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R17", "text": "Спасибо сотрудникам за вежливый ответ на мой вопрос.", "group_id": "rehearsal-17", "categories": [], "reviewed": false, "reviewer": null, "source": "synthetic"}
+{"id": "R18", "text": "Крыша не течёт, лифт исправен. Жалоб нет.", "group_id": "rehearsal-18", "categories": [], "reviewed": false, "reviewer": null, "source": "synthetic"}
